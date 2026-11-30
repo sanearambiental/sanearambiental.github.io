@@ -13,7 +13,7 @@ Tudo começa aqui, na nossa fábrica em Benevides-PA 🏭 Fabricamos tanques em 
 🔗 sanearambiental.com
 #fibradevidro #prfv #benevides #saneamento #regiaonorte #para
 
-## 2026-11-30 (seg) — social/post3-ete.jpg — PENDENTE (adiado de 27/11 por causa do Reels)
+## 2026-11-30 (seg) — social/post3-ete.jpg — PUBLICADO (2026-11-30, via Windsor.ai)
 Como funciona uma ETE compacta? 💧 O esgoto passa por tratamento preliminar, reator UASB, filtro aerado, decantador e desinfecção, e sai tratado. Tudo em tanques de fibra de vidro, que ocupam pouca área.
 Artigo completo no site: sanearambiental.com 🔗
 📲 (91) 98913-8154
