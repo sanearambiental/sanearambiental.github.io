@@ -45,7 +45,7 @@ Próximas etapas: radier e instalação da estação! Acompanhe por aqui. 💚
 📲 Orçamento: (91) 98913-8154
 #SanearAmbiental #ETE #Saneamento #PRFV #TratamentoDeEsgoto #Pará
 
-## 2026-12-01 (ter) 11h — social/tamanho-ete-1.jpg a tamanho-ete-5.jpg (CARROSSEL, 5 imagens, nesta ordem) — PENDENTE
+## 2026-12-01 (ter) 11h — social/tamanho-ete-1.jpg a tamanho-ete-5.jpg (CARROSSEL, 5 imagens, nesta ordem) — PUBLICADO (2026-12-01, 9h, via Windsor)
 Aprovado pelo usuário em 30/11. Normas conferidas em 30/11: NBR 12209:2011 e NBR 17076:2024 (substituiu NBR 7229 e 13969). Não alterar texto nem artes.
 Como é definido o tamanho de uma Estação de Tratamento de Esgoto (ETE)?
 
