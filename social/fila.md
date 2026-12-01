@@ -44,3 +44,16 @@ Publicar como Reels (vídeo) pelo Windsor.ai create_video_post com video_url htt
 Próximas etapas: radier e instalação da estação! Acompanhe por aqui. 💚
 📲 Orçamento: (91) 98913-8154
 #SanearAmbiental #ETE #Saneamento #PRFV #TratamentoDeEsgoto #Pará
+
+## 2026-12-01 (ter) 11h — social/tamanho-ete-1.jpg a tamanho-ete-5.jpg (CARROSSEL, 5 imagens, nesta ordem) — PENDENTE
+Aprovado pelo usuário em 30/11. Normas conferidas em 30/11: NBR 12209:2011 e NBR 17076:2024 (substituiu NBR 7229 e 13969). Não alterar texto nem artes.
+Como é definido o tamanho de uma Estação de Tratamento de Esgoto (ETE)?
+
+O dimensionamento segue as normas técnicas da ABNT: a NBR 12209:2011, para estações de tratamento de esgoto sanitário, e a NBR 17076:2024, para sistemas de menor porte. A partir da população atendida, da contribuição de esgoto, das variações de vazão, da carga orgânica e das condições do local, o projeto define o volume de cada unidade da estação.
+
+Na SANEAR AMBIENTAL, cada ETE é dimensionada pela equipe técnica conforme as normas e fabricada em PRFV na nossa fábrica em Benevides-PA, com 5 anos de garantia.
+
+📲 Fale com nossa equipe técnica: (91) 98913-8154
+🌐 sanearambiental.com
+
+#ETE #TratamentoDeEsgoto #NBR12209 #NBR17076 #Saneamento #Belem #Ananindeua #Para
