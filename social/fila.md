@@ -57,3 +57,18 @@ Na SANEAR AMBIENTAL, cada ETE é dimensionada pela equipe técnica conforme as n
 🌐 sanearambiental.com
 
 #ETE #TratamentoDeEsgoto #NBR12209 #NBR17076 #Saneamento #Belem #Ananindeua #Para
+
+## 2026-12-09 (qua) 11h — social/saneamento-para-1.jpg a saneamento-para-4.jpg (CARROSSEL, 4 imagens, nesta ordem) — PENDENTE
+Post educativo pedido pelo usuário em 08/12. Dados conferidos em 08/12: Ranking do Saneamento 2026 (Trata Brasil/GO Associados, SINISA ano-base 2024) — Belém 94ª, coleta 25,27%; Santarém 100ª, coleta 3,28%; Brasil coleta 56,7%, tratamento 51,8%. Lei 14.026/2020 (art. 11-B da Lei 11.445/2007): 99% água e 90% coleta e tratamento até 31/12/2033. Normas: NBR 12209:2011 e NBR 17076:2024.
+💧 Saneamento básico no Pará: onde estamos?
+
+Em Belém, só 25,27% da população tem coleta de esgoto, e Santarém tem o menor índice entre as 100 maiores cidades do país. A Lei 14.026/2020 exige 99% de atendimento com água potável e 90% com coleta e tratamento de esgoto até o fim de 2033.
+
+Onde não há rede pública, o esgoto pode ser tratado no próprio local, com ETE (NBR 12209) ou sistemas de menor porte (NBR 17076), e a água com ETA. A SANEAR AMBIENTAL fabrica tudo em fibra de vidro (PRFV) em Benevides-PA, com 5 anos de garantia.
+
+📲 WhatsApp (91) 98913-8154
+🌐 sanearambiental.com
+
+Fonte dos dados: Ranking do Saneamento 2026 – Instituto Trata Brasil / GO Associados (SINISA 2024).
+
+#saneamentobasico #tratamentodeesgoto #ETE #ETA #belem #ananindeua #santarem #para
