@@ -38,7 +38,7 @@ M.prototype.rail=function(x,z,r,y,c,id){var n=16;for(var i=0;i<n;i++){var a=i/n*
  var q=V(x+r*Math.cos(a2),y,z+r*Math.sin(a2));this.pipe([p[0],y+.9,p[2]],[q[0],y+.9,q[2]],c,id);}};
 
 C.ladder=[219,204,107];C.air=[112,77,51];C.metal=[158,163,160];C.plaster=[204,201,191];C.conc=[168,166,158];C.grass=[78,96,58];C.lid=[110,114,116];C.raw=[205,175,105];
-C.gravel=[156,150,140];C.beige=[214,192,150];C.cream=[238,234,220];C.fence=[132,138,142];C.slab=[184,182,174];C.gas=[214,186,64];
+C.gravel=[156,150,140];C.beige=[214,192,150];C.cream=[238,234,220];C.fence=[132,138,142];C.slab=[184,182,174];C.soil=[112,78,48];C.gas=[214,186,64];
 
 /* ---- primitivas finas e arredondadas (tubos, anéis) para aparência de projeto ---- */
 M.prototype.tube=function(a,b,r,c,id,n,caps){this.o++;if(this.oy){a=[a[0],a[1]+this.oy,a[2]];b=[b[0],b[1]+this.oy,b[2]];}n=n||10;var d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(d[0],d[1],d[2])||1e-4;d=[d[0]/L,d[1]/L,d[2]/L];
@@ -291,7 +291,7 @@ function eteLines(spec){var m=new M(),u=[],col=C.green,ESG=C.pipe,AF=C.air,RE=.0
    m.run([[hx2-gC.un.d/2,yy,hz],[hx2-gC.un.d/2-.3,yy,hz],[hx2-gC.un.d/2-.3,yy,zf],[cx,yy,zf],[cx,g.un.h+.15,zf],[cx,g.un.h+.15,Zz(c[1]-R*.55)],[cx,g.un.h,Zz(c[1]-R*.55)]],AF,-1,r);});});}
   feed(gF,RA,.18);feed(gT,.018,.15);}
  return{m:m,u:u,title:spec.title||"",span:Math.max(7,Math.max(FW,FD)*1.1+1),yaw:-.55,area:{w:W+1.4,d:D+1.4}};}
-function simModel(spec){window.__simSpec=spec;spec.units.forEach(function(un){if(un.kind==="horiz"&&un.bur&&!un.yb0){un.yb0=un.yb;un.yb=.5-un.d;}/* enterrado: só a "meia-lua" do topo do tanque fica uns 35 cm acima da base */if(isBio(un)&&!un.kind){var si=document.getElementById("s_inst"),gi=document.getElementById("g_inst");un.bur=!!(si&&si.value==="enterrado");un.d=1.54;un.len=1.54;un.yb=un.bur?-1.15:.15;/* enterrado: só o topo e a tampa ficam acima do piso */un.h=1.56;if(gi)setTimeout(function(){gi.hidden=false;},0);if(!BIO)loadBio();}});if(spec.tipo!=="agua"&&spec.units.some(function(un){return/UASB/.test(un.label)}))return eteLines(spec);var m=new M(),u=[],eta=spec.tipo==="agua",col=eta?C.cream:C.green;
+function simModel(spec){window.__simSpec=spec;document.querySelectorAll('.simv [data-z="x"]').forEach(function(b){b.hidden=true;});spec.units.forEach(function(un){if(un.kind==="horiz"&&un.bur&&!un.yb0){un.yb0=un.yb;un.yb=.5-un.d;}/* enterrado: só a "meia-lua" do topo do tanque fica uns 35 cm acima da base */if(isBio(un)&&!un.kind){var si=document.getElementById("s_inst"),gi=document.getElementById("g_inst");un.bur=true;/* biodigestor SANEAR é sempre enterrado */un.d=1.54;un.len=1.54;un.yb=un.bur?-1.15:.15;/* enterrado: só o topo e a tampa ficam acima do piso */un.h=1.56;if(gi)setTimeout(function(){gi.hidden=true;},0);if(!BIO)loadBio();}});if(spec.tipo!=="agua"&&spec.units.some(function(un){return/UASB/.test(un.label)}))return eteLines(spec);var m=new M(),u=[],eta=spec.tipo==="agua",col=eta?C.cream:C.green;
  /* afastamento padrão entre paredes dos tanques, tirado dos projetos SANEAR: 0,40 m nos tanques até Ø 1,50 m e cerca de 1/4 do diâmetro nos maiores (0,70 m no UASB Ø 2,00 m; 0,90 m nos de Ø 3,50 m) */
  function SP(w){return Math.max(.4,Math.round(w*.25*20)/20);}
  var items=spec.units.map(function(un){var rows=un.n>2?2:1,cols=Math.ceil(un.n/rows),w=un.d,g=SP(w);if(un.kind==="gas"){rows=1;cols=un.n;}if(un.kind==="horiz"){rows=1;cols=1;w=un.len;return{un:un,rows:1,cols:1,w:w,g:g,wid:w+2.2,depth:un.d};}return{un:un,rows:rows,cols:cols,w:w,g:g,wid:cols*w+(cols-1)*g,depth:un.wz||rows*w+(rows-1)*g};});
@@ -309,8 +309,16 @@ function simModel(spec){window.__simSpec=spec;spec.units.forEach(function(un){if
  /* terreno: grama, área em brita cercada por alambrado e base de concreto sob os tanques */
  if(items.some(function(it){return isBio(it.un)&&it.un.bur})){W+=2.2;D+=2.2;}if(items.some(function(it){return it.un.kind==="horiz"&&it.un.bur})){W+=2.6;}/* caixas de entrada e saída dentro da base *//* biodigestor: base maior, para caber a caixa de lodo */
  var FW=W+3.2,FD=D+3.4;
- var bur=null;/* enterrado: sem vala aberta; o tanque fica todo coberto e só as tampas aparecem na base */
- if(bur){/* tanque enterrado: vala aberta no terreno (corte), com paredes de terra e laje de fundo */
+ var bur=null,bioB=items.some(function(it){return isBio(it.un)&&it.un.bur}),anyB=items.some(function(it){return it.un.bur});/* enterrado: sem vala aberta; o tanque fica todo coberto e só as tampas aparecem no terreno */
+ document.querySelectorAll('.simv [data-z="x"]').forEach(function(b){b.hidden=!anyB;b.classList.toggle("on",!!(anyB&&window.__v3corte));});
+ if(anyB&&window.__v3corte){/* vista em corte: terra retirada em volta do tanque para mostrar tanque, tubos e caixas enterradas */
+  var ib=items.filter(function(it){return it.un.bur})[0],ubb=ib.un,hrz=ubb.kind==="horiz";bur={x:ib.x,wid:ib.wid,z:ib.z,un:{len:hrz?ubb.len+3.4:4.2,d:hrz?ubb.d+1.2:4.2,yb:hrz?Math.min(ubb.yb,-.75):-.65}};}
+ if(bur){/* vista sem terra: o gramado desce até o fundo da escavação, para ver o tanque, os tubos e as caixas inteiros; moldura fina marca o nível do terreno */
+  var hx=bur.x+bur.wid/2,hz=bur.z,hw=bur.un.len/2+.45,hd=bur.un.d/2+.45,fy=bur.un.yb-.2,GT=bioB?.15:0;
+  m.box(0,fy-.05,0,320,.05,320,C.grass,-2);m.box(hx,fy-.04,hz,2*hw,.05,2*hd,C.soil,-3);
+  [[hx,hz-hd,2*hw+.06,.06],[hx,hz+hd,2*hw+.06,.06],[hx-hw,hz,.06,2*hd],[hx+hw,hz,.06,2*hd]].forEach(function(q){m.box(q[0],GT-.02,q[1],q[2],.02,q[3],[240,200,60],-3);});}
+ else if(bioB){m.box(0,.1,0,320,.05,320,C.grass,-2);/* biodigestor enterrado: direto no gramado, sem laje nem brita */}
+ if(false){/* antigo: vala aberta (desativado) */
   var hx=bur.x+bur.wid/2,hz=bur.z,hw=bur.un.len/2+.45,hd=bur.un.d/2+.45,fy=bur.un.yb-.2;
   function hole(y,h,Wd,Dd,c){/* só a face de cima, para não marcar emendas no gramado */var L=-Wd/2,R=Wd/2,B=-Dd/2,T=Dd/2,Y=y+h,a=hx-hw,b2=hx+hw,c0=hz-hd,c1=hz+hd;
    function q(x0,x1,z0,z1){if(x1-x0<1e-3||z1-z0<1e-3)return;m.face([V(x0,Y,z0),V(x0,Y,z1),V(x1,Y,z1),V(x1,Y,z0)],c,-2,true);}
@@ -318,7 +326,7 @@ function simModel(spec){window.__simSpec=spec;spec.units.forEach(function(un){if
   hole(-.05,.05,320,320,C.grass);hole(-.02,.04,FW,FD,C.gravel);m.box(0,-.02,FD/2+2.2,2.2,.03,4.4,C.gravel,-2);
   var E=[150,112,72];m.box(hx,fy-.1,hz,2*hw,.1,2*hd,C.conc,-2);
   m.box(hx-hw+.04,fy,hz,.08,-fy,2*hd,E,-2);m.box(hx+hw-.04,fy,hz,.08,-fy,2*hd,E,-2);m.box(hx,fy,hz-hd+.04,2*hw,-fy,.08,E,-2);m.box(hx,fy,hz+hd-.04,2*hw,-fy,.08,E,-2);}
- else{m.box(0,-.05,0,320,.05,320,C.grass,-2);m.box(0,-.02,0,FW,.04,FD,C.gravel,-2);m.box(0,-.02,FD/2+2.2,2.2,.03,4.4,C.gravel,-2);
+ else if(!bur&&!bioB){m.box(0,-.05,0,320,.05,320,C.grass,-2);m.box(0,-.02,0,FW,.04,FD,C.gravel,-2);m.box(0,-.02,FD/2+2.2,2.2,.03,4.4,C.gravel,-2);
  m.box(0,0,0,W+1.4,.15,D+1.4,C.slab,-2);}
  items.forEach(function(it,idx){var un=it.un,id=idx,top=0,B0=un.b||0;it.cs=[];
   for(var k=0;k<un.n;k++){var c=k%it.cols,r=Math.floor(k/it.cols);var cx=it.x+c*(it.w+it.g)+it.w/2,cz=it.z+(r-(it.rows-1)/2)*(it.w+it.g);it.cs.push([cx,cz]);
@@ -687,7 +695,7 @@ function View(root){var self=this;this.root=root;
  function up(e){delete pts[e.pointerId];if(pinch){if(Object.keys(pts).length<2)pinch=null;drag=null;return;}if(drag&&!drag.moved&&e.type==="pointerup"){var r=self.cv.getBoundingClientRect();self.pick(e.clientX-r.left,e.clientY-r.top);}drag=null;}
  this.cv.addEventListener("pointerup",up);this.cv.addEventListener("pointercancel",up);
  this.cv.addEventListener("wheel",function(e){if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();self.zoom=Math.max(.6,Math.min(3,self.zoom*(e.deltaY<0?1.1:1/1.1)));self.draw();},{passive:false});
- root.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="r"){self.yaw=self.mod.yaw;self.pitch=.42;self.zoom=1;self.auto=true;}else if(z==="c"){self.cotas=!self.cotas;b.classList.toggle("on",self.cotas);}else self.zoom=Math.max(.6,Math.min(3,self.zoom*(z==="+"?1.2:1/1.2)));self.draw();};if(b.getAttribute("data-z")==="c")b.classList.toggle("on",self.cotas);});
+ root.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="r"){self.yaw=self.mod.yaw;self.pitch=.42;self.zoom=1;self.auto=true;}else if(z==="c"){self.cotas=!self.cotas;b.classList.toggle("on",self.cotas);}else if(z==="x"){window.__v3corte=!window.__v3corte;if(window.__simSpec)self.setModel(simModel(window.__simSpec));}else self.zoom=Math.max(.6,Math.min(3,self.zoom*(z==="+"?1.2:1/1.2)));self.draw();};if(b.getAttribute("data-z")==="c")b.classList.toggle("on",self.cotas);});
  window.addEventListener("resize",function(){self.size();self.draw();});
  if(kinds[0]==="sim"){this.mod=simModel({tipo:"esgoto",units:[{n:1,d:2,h:4.5,label:"UASB"}]});}else this.load(kinds[0]);this.size();
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)this.auto=false;
