@@ -73,3 +73,12 @@ Onde a rede pública não chega, o esgoto pode ser tratado no próprio local. A 
 Fonte dos dados: Ranking do Saneamento 2026 – Instituto Trata Brasil / GO Associados (SINISA 2024).
 
 #saneamentobasico #tratamentodeesgoto #ETE #ETA #belem #ananindeua #santarem #para
+
+## 2026-12-11 (sex) — social/post5-ete-3d.jpg — PENDENTE (criado pela tarefa automática)
+Normas conferidas em 11/12: ABNT NBR 12209:2011 (projeto de ETE sanitária) e NBR 17076:2024 (menor porte, substituiu NBR 7229 e 13969).
+Projeto 3D de uma ETE compacta 🏗️💧
+O esgoto passa pelo gradeamento, segue pela elevatória e é tratado nos tanques em fibra de vidro (PRFV). Conforme o projeto, o tratamento pode ser totalmente anaeróbio ou combinar etapas anaeróbia e aeróbia.
+Cada estação é projetada conforme a ABNT NBR 12209:2011 ou, nos sistemas de menor porte, a NBR 17076:2024. Fabricada em Benevides-PA, com 5 anos de garantia.
+📲 WhatsApp (91) 98913-8154
+🌐 sanearambiental.com
+#ETE #tratamentodeesgoto #projeto3d #belem #ananindeua #marituba #benevides #para
