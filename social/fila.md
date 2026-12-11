@@ -74,7 +74,7 @@ Fonte dos dados: Ranking do Saneamento 2026 – Instituto Trata Brasil / GO Asso
 
 #saneamentobasico #tratamentodeesgoto #ETE #ETA #belem #ananindeua #santarem #para
 
-## 2026-12-11 (sex) — social/post5-ete-3d.jpg — PENDENTE (criado pela tarefa automática)
+## 2026-12-11 (sex) — social/post5-ete-3d.jpg — PUBLICADO (2026-12-11, via Windsor.ai; criado pela tarefa automática)
 Normas conferidas em 11/12: ABNT NBR 12209:2011 (projeto de ETE sanitária) e NBR 17076:2024 (menor porte, substituiu NBR 7229 e 13969).
 Projeto 3D de uma ETE compacta 🏗️💧
 O esgoto passa pelo gradeamento, segue pela elevatória e é tratado nos tanques em fibra de vidro (PRFV). Conforme o projeto, o tratamento pode ser totalmente anaeróbio ou combinar etapas anaeróbia e aeróbia.
