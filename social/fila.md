@@ -82,3 +82,13 @@ Cada estação é projetada conforme a ABNT NBR 12209:2011 ou, nos sistemas de m
 📲 WhatsApp (91) 98913-8154
 🌐 sanearambiental.com
 #ETE #tratamentodeesgoto #projeto3d #belem #ananindeua #marituba #benevides #para
+
+## 2026-12-14 (seg) — social/post6-prfv-concreto.jpg — AGUARDANDO APROVAÇÃO DO USUÁRIO (NÃO PUBLICAR)
+Criado pela tarefa automática em 14/12 (educativo: PRFV x concreto). Conferido em 14/12: ABNT NBR 17076:2024 vigente (sem alteração no boletim CBIC nov/dez 2026), exige tanques estanques com ensaio de estanqueidade (item 5.18.2, conforme TCC IFSC); corrosão do concreto por ácido sulfúrico biogênico (H2S oxidado por bactérias) conforme dissertação UFES (Góis, 2016); PRFV com elevada resistência à corrosão química (UNIS-MG).
+PRFV x concreto: qual material para tanques de esgoto? 🧪💧
+No esgoto, bactérias produzem gás sulfídrico (H₂S). Nas superfícies expostas, outras bactérias o transformam em ácido sulfúrico, que ataca o cimento e pode fissurar e desgastar o concreto com o tempo.
+A fibra de vidro (PRFV) tem alta resistência à corrosão química, é leve e não enferruja. Seja qual for o material, a ABNT NBR 17076:2024 exige que os tanques sejam estanques, comprovado por ensaio de estanqueidade.
+Na SANEAR AMBIENTAL, ETEs e biodigestores (totalmente anaeróbios ou anaeróbio + aeróbio) são fabricados em PRFV em Benevides-PA, com 5 anos de garantia.
+📲 WhatsApp (91) 98913-8154
+🌐 sanearambiental.com
+#PRFV #fibradevidro #tratamentodeesgoto #belem #ananindeua #marituba #benevides #para
