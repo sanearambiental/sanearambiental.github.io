@@ -7,7 +7,7 @@ function M(){this.f=[];this.o=0;this.circ=[];this.tk=[];this.tr={P:[],N:[],C:[],
 var PECAS=null;
 /* Biodigestor SANEAR: modelo real do projeto Revit (IFC), tanque branco em PRFV com tubulações; carregado só quando a simulação indica o biodigestor */
 var BIO=null,BIOL=false;function isBio(un){return /Biodigestor/i.test(un.label||"")}
-function loadBio(){if(BIO||BIOL)return;BIOL=true;fetch("modelos/bio.json").then(function(r){return r.json()}).then(function(j){BIO=j.bio;document.querySelectorAll(".simv").forEach(function(el){if(el._v3&&window.__simSpec)el._v3.setModel(simModel(window.__simSpec));});}).catch(function(){BIOL=false;});}
+function loadBio(){if(BIO||BIOL)return;BIOL=true;fetch("modelos/bio.json").then(function(r){return r.json()}).then(function(j){BIO=j.bio;document.querySelectorAll(".simv").forEach(function(el){var v=el._v3peek?el._v3peek():null;if(v&&window.__simSpec)v.setModel(simModel(window.__simSpec));});}).catch(function(){BIOL=false;});}
 M.prototype.tpl=function(k,x,y0,z,ang,sx,sy,sz,col,id){var T=(PECAS&&PECAS[k])||(k==="bio"?BIO:null);if(!T)return false;y0+=this.oy||0;var ca=Math.cos(ang),sa=Math.sin(ang),tr=this.tr,p=T.p,n=T.n,c=T.c;
  for(var t=0;t<c.length;t++){var cc=c[t],rgb=cc[4]?[col[0]/255,col[1]/255,col[2]/255]:[cc[0],cc[1],cc[2]];
   for(var j=0;j<3;j++){var i=(t*3+j)*3,lx=p[i]*sx,ly=p[i+1]*sy,lz=p[i+2]*sz,nx=n[i]/sx,ny=n[i+1]/sy,nz=n[i+2]/sz,nl=Math.hypot(nx,ny,nz)||1;
@@ -413,7 +413,7 @@ function simModel(spec){window.__simSpec=spec;document.querySelectorAll('.simv [
  feed(items.filter(function(it){return/desinfec/i.test(it.un.label)})[0],.018,.15);
  return{m:m,u:u,title:spec.title||"",span:Math.max(7,Math.max(FW,FD)*1.1+1),yaw:-.55,area:{w:W+1.4,d:D+1.4}};}
 window.SANEAR3D={simModel:simModel};
-fetch("modelos/pecas.json").then(function(r){return r.json()}).then(function(j){PECAS=j;document.querySelectorAll(".simv").forEach(function(el){if(el._v3&&window.__simSpec)el._v3.setModel(simModel(window.__simSpec));});}).catch(function(){});
+var PECASL=false;function loadPecas(){if(PECAS||PECASL)return;PECASL=true;fetch("modelos/pecas.json").then(function(r){return r.json()}).then(function(j){PECAS=j;document.querySelectorAll(".simv").forEach(function(el){var v=el._v3peek?el._v3peek():null;if(v&&window.__simSpec)v.setModel(simModel(window.__simSpec));});}).catch(function(){PECASL=false;});}
 var MODELS={ete:eteV,ete2:eteV,eta:eta};var LABEL={ete:"ETE compacta",ete2:"ETE de maior porte",eta:"ETA"};
 
 /* ===== Renderizador fotorrealista (WebGL2): perspectiva real, céu e névoa, sombras suaves, oclusão ambiente (SSAO), materiais PBR e tone mapping ===== */
@@ -823,5 +823,12 @@ View.prototype.snapshot=function(o){o=o||{};var W=1600,H=1130,c=document.createE
  g.font="13px system-ui,sans-serif";g.fillText("Desenho ilustrativo. O projeto executivo é elaborado pela equipe técnica da SANEAR.",W-40,H-24);
  return c;};
 window.SANEAR3D.View=View;
-document.querySelectorAll(".v3").forEach(function(el){try{el._v3=new View(el)}catch(e){}});
+/* desempenho: o 3D só é montado quando o visitante chega perto dele (ou quando o Simulador pede), para o site abrir rápido no celular */
+function lazyV3(el){var inst=null;function mk(){if(!inst){loadPecas();var keep=window.__simSpec;try{inst=new View(el)}catch(e){inst=null}if(keep)window.__simSpec=keep;}return inst}
+ var Q=[],LAZY={setModel:1,draw:1,size:1,select:1,load:1};
+ var stub=typeof Proxy!=="undefined"?new Proxy({},{get:function(t,k){if(inst)return typeof inst[k]==="function"?inst[k].bind(inst):inst[k];if(typeof k!=="string")return undefined;if(LAZY[k])return function(){if(k==="setModel")Q=Q.filter(function(q){return q[0]!=="setModel"});Q.push([k,arguments]);};var r=mk();if(!r)return undefined;var v=r[k];return typeof v==="function"?v.bind(r):v;},set:function(t,k,v){if(inst)inst[k]=v;else Q.push(["=",k,v]);return true;}}):null;
+ var mk0=mk;mk=function(){var had=!!inst,r=mk0();if(!had&&r){var q=Q;Q=[];q.forEach(function(c){try{if(c[0]==="=")r[c[1]]=c[2];else r[c[0]].apply(r,c[1])}catch(e){}});}return r};
+ Object.defineProperty(el,"_v3",{configurable:true,get:function(){return inst||stub||mk()},set:function(v){inst=v}});el._v3peek=function(){return inst};
+ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();mk();}},{rootMargin:"300px 0px"});io.observe(el);}else mk();}
+document.querySelectorAll(".v3").forEach(lazyV3);
 })();
