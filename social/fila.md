@@ -93,5 +93,5 @@ Na SANEAR AMBIENTAL, ETEs e biodigestores (totalmente anaeróbios ou anaeróbio 
 🌐 sanearambiental.com
 #PRFV #fibradevidro #tratamentodeesgoto #belem #ananindeua #marituba #benevides #para
 
-## 2026-12-29 (ter) — obras/reels-visita-ete-3d.mp4 — REELS APROVADO PELO USUÁRIO, AGENDADO PARA 29/12 ÀS 8H (tarefa agendada, via Windsor.ai; NÃO publicar de novo)
+## 2026-12-29 (ter) — obras/reels-visita-ete-3d.mp4 — REELS PUBLICADO (2026-12-29, ~5h37, via Windsor.ai, id 18135929599837507; NÃO publicar de novo)
 Visita em 3D de um operador a uma ETE de 60 m³/dia, 1min37, com som e chamada final com WhatsApp. Sem nome de cliente. Versão deitada na página inicial do site (obras/visita-ete-3d.mp4).
